@@ -1,0 +1,79 @@
+media:
+  input: assets/imagens/produtos
+  output: assets/imagens/produtos
+  extensions: [webp, jpg, jpeg, png]
+  rename: safe
+  maxsize: 2MB
+
+content:
+  - name: cardapio
+    label: Cardápio
+    type: file
+    path: data/produtos.json
+    format: json
+
+    fields:
+      - name: categorias
+        label: Categorias
+        type: object
+        list: true
+        readonly: true
+        fields:
+          - { name: id, type: string }
+          - { name: nome, type: string }
+          - { name: icone, type: string }
+
+      - name: produtos
+        label: Produtos
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{nome}"
+
+        fields:
+          - name: id
+            label: Código do produto
+            type: number
+            required: true
+            description: Informe um número inteiro único.
+            options:
+              min: 1
+
+          - name: nome
+            label: Nome do produto
+            type: string
+            required: true
+
+          - name: categoria
+            label: Categoria
+            type: select
+            required: true
+            options:
+              values:
+                - { name: doces, label: Doces }
+                - { name: salgados, label: Salgados }
+                - { name: porcoes, label: Porções }
+                - { name: bebidas, label: Bebidas }
+                - { name: natural, label: Natural }
+
+          - name: descricao
+            label: Descrição
+            type: text
+
+          - name: preco
+            label: Preço (R$)
+            type: number
+            required: true
+            options:
+              min: 0
+
+          - name: imagem
+            label: Imagem do produto
+            type: image
+            required: true
+
+          - name: disponivel
+            label: Produto disponível
+            type: boolean
+            default: true

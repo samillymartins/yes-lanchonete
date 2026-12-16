@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Yes Lanchonete | Cardápio Digital</title>
+
+    <link rel="icon" href="assets/imagens/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Cabeçalho -->
+    <header class="cabecalho">
+        <img src="assets/imagens/logo.png" alt="Yes Lanchonete" class="logo">
+    </header>
+
+    <nav class="categorias" id="categorias"></nav>
+
+    <section class="banner">
+        <div>
+            <h1>Feito na hora,<br>do seu jeito.</h1>
+            <p>Conheça o nosso cardápio.</p>
+        </div>
+    </section>
+
+
+
+    <!-- Catálogo -->
+    <main class="catalogo">
+        <div id="produtos" class="produtos"></div>
+    </main>
+
+    <!-- Botão do carrinho -->
+    <button id="abrirCarrinho" class="botao-carrinho">
+        Meu pedido
+        <span id="quantidadeCarrinho">0</span>
+        <span id="totalCarrinho">R$ 0,00</span>
+    </button>
+
+    <!-- Carrinho de pedidos -->
+    <dialog id="carrinho" class="carrinho">
+
+        <div class="carrinho-cabecalho">
+            <h2>Meu pedido</h2>
+            <button id="fecharCarrinho" aria-label="Fechar carrinho">×</button>
+        </div>
+
+        <div id="itensCarrinho"></div>
+
+        <div class="carrinho-resumo">
+            <span>Total do pedido</span>
+            <strong id="valorTotal">R$ 0,00</strong>
+        </div>
+
+        <button id="enviarPedido" class="botao-whatsapp">
+            Enviar pedido pelo WhatsApp
+        </button>
+
+    </dialog>
+
+    <!-- Rodapé -->
+    <footer class="rodape">
+        <p>© Yes Lanchonete</p>
+    </footer>
+
+</body>
+
+</html>

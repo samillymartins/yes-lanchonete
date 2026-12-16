@@ -1,0 +1,148 @@
+{
+    "categorias": [
+        {
+            "id": "doces",
+            "nome": "Doces",
+            "icone": "🍰"
+        },
+        {
+            "id": "salgados",
+            "nome": "Salgados",
+            "icone": "🥟"
+        },
+        {
+            "id": "porcoes",
+            "nome": "Porções",
+            "icone": "🍟"
+        },
+        {
+            "id": "bebidas",
+            "nome": "Bebidas",
+            "icone": "🥤"
+        },
+        {
+            "id": "natural",
+            "nome": "Natural",
+            "icone": "🍹"
+        }
+    ],
+    "produtos": [
+        {
+            "id": 1,
+            "nome": "Coxinha de caranguejo",
+            "categoria": "salgados",
+            "descricao": "Massa de macaxeira; leite; sem trigo",
+            "preco": 12.00,
+            "imagem": "assets/imagens/produtos/coxinha-caranguejo.webp",
+            "disponivel": true
+        },
+        {
+            "id": 2,
+            "nome": "Bedida cremosa",
+            "categoria": "bebidas",
+            "descricao": "Leite em pó; leite condensando; creme de leite; leite líquido e fruta.",
+            "preco": 15.00,
+            "imagem": "assets/imagens/produtos/bedida-lactea.webp",
+            "disponivel": true
+        },
+        {
+            "id": 3,
+            "nome": "Coxinha de trigo",
+            "categoria": "salgados",
+            "descricao": "Massa de trigo; leite; consultar sabores disponíveis.",
+            "preco": 5.00,
+            "imagem": "assets/imagens/produtos/coxinha-de-trigo.webp",
+            "disponivel": true
+        },
+        {
+            "id": 4,
+            "nome": "Porção de mini coxinhas",
+            "categoria": "porcoes",
+            "descricao": "25 mini coxinhas",
+            "preco": 18.00,
+            "imagem": "assets/imagens/produtos/porcao-minicoxinha.webp",
+            "disponivel": true
+        },
+        {
+            "id": 5,
+            "nome": "Copo da Felicidade",
+            "categoria": "doces",
+            "descricao": "Bridadeiro branco; Brigadeiro; Uva; Biscoito ou Barra de chocolate.",
+            "preco": 18.00,
+            "imagem": "assets/imagens/produtos/copo-da-felicidade.webp",
+            "disponivel": true
+        },
+        {
+            "id": 6,
+            "nome": "Sanduíche Natural",
+            "categoria": "natural",
+            "descricao": "Pão integral; creme de frango; alface",
+            "preco": 12.00,
+            "imagem": "assets/imagens/produtos/sanduiche-natural.webp",
+            "disponivel": true
+        },
+        {
+            "id": 7,
+            "nome": "Porção de mini pastéis",
+            "categoria": "porcoes",
+            "descricao": "12 mini pastéis",
+            "preco": 15.00,
+            "imagem": "assets/imagens/produtos/porcao-minipastel.webp",
+            "disponivel": true
+        },
+        {
+            "id": 8,
+            "nome": "Cuscuz com carne charqueada",
+            "categoria": "salgados",
+            "descricao": "Carne, queijo, frango ou pizza.",
+            "preco": 18.00,
+            "imagem": "assets/imagens/produtos/cuscuz-carnecharqueada.webp",
+            "disponivel": true
+        },
+        {
+            "id": 9,
+            "nome": "Kit Festa",
+            "categoria": "porcoes",
+            "descricao": "Fatia de bolo, três mini coxinhas, três mini pastéis, uma empada e um monteiro lopes.",
+            "preco": 15.00,
+            "imagem": "assets/imagens/produtos/kit-festa.webp",
+            "disponivel": true
+        },
+        {
+            "id": 10,
+            "nome": "Cheddar e bacon",
+            "categoria": "porcoes",
+            "descricao": "Batata frita com cheddar cremoso e bacon.",
+            "preco": 22.00,
+            "imagem": "assets/imagens/produtos/batata-cheddar.webp",
+            "disponivel": true
+        },
+        {
+            "id": 11,
+            "nome": "Suco natural",
+            "categoria": "bebidas",
+            "descricao": "Garrafa de 300 ml, sabores do dia.",
+            "preco": 5.00,
+            "imagem": "assets/imagens/produtos/suco-natural.webp",
+            "disponivel": true
+        },
+        {
+            "id": 12,
+            "nome": "Refrigerante",
+            "categoria": "bebidas",
+            "descricao": "Lata de 200 ml.",
+            "preco": 5.00,
+            "imagem": "assets/imagens/produtos/refrigerante.webp",
+            "disponivel": true
+        },
+        {
+            "id": 13,
+            "nome": "Refrigerante",
+            "categoria": "bebidas",
+            "descricao": "Lata de 350 ml.",
+            "preco": 7.00,
+            "imagem": "assets/imagens/produtos/refrigerante.webp",
+            "disponivel": true
+        }
+    ]
+}

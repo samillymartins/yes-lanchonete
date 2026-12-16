@@ -1,0 +1,342 @@
+@import url("https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700&display=swap");
+
+:root {
+  --vermelho: #990000;
+  --amarelo: #ffe74c;
+  --fundo: #fff9e6;
+  --amarelo-claro: #fff3b0;
+  --branco: #ffffff;
+  --texto: #47251c;
+  --sombra: 0 4px 12px #0000000d;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  padding-bottom: 90px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+/* Cabeçalho */
+
+.cabecalho {
+  background: var(--amarelo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 235px;
+  border-radius: 0 0 30px 30px;
+}
+
+.logo {
+  width: 210px;
+  object-fit: contain;
+}
+
+/* Categorias */
+
+.categorias {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 12px 16px;
+  background: var(--branco);
+}
+
+.categoria {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 66px;
+  padding: 10px 8px;
+  background: var(--branco);
+  color: var(--vermelho);
+  border: 1px solid var(--vermelho);
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.categoria.ativa {
+  background: var(--vermelho);
+  color: var(--branco);
+}
+
+.categoria-icone {
+  font-size: 26px;
+}
+
+/* Banner */
+
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--vermelho);
+  color: var(--branco);
+  border-radius: 24px;
+  margin: 12px 16px 24px;
+  padding: 20px;
+}
+
+.banner h1 {
+  font-family: "Lobster", cursive;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--amarelo);
+}
+
+.banner p {
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.banner::after {
+  content: "🍔";
+  font-size: 75px;
+}
+
+/* Catálogo */
+
+.catalogo {
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 16px;
+}
+
+.secao-categoria {
+  margin-bottom: 28px;
+}
+
+.titulo-categoria {
+  font-family: "Lobster", cursive;
+  font-size: 28px;
+  color: var(--vermelho);
+  margin-bottom: 12px;
+  font-weight: 400;
+}
+
+.grade-produtos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Card do produto */
+
+.produto {
+  display: flex;
+  flex-direction: column;
+  background: var(--branco);
+  padding: 10px;
+  border-radius: 20px;
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+
+.produto img {
+  width: 100%;
+  aspect-ratio: 6 / 5;
+  object-fit: cover;
+  border-radius: 14px;
+  background: var(--amarelo-claro);
+}
+
+.produto h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 8px 0 4px;
+}
+
+.produto p {
+  font-size: 12px;
+  color: #8b6b60;
+  margin-bottom: 8px;
+}
+
+.produto-preco {
+  color: var(--vermelho);
+  font-size: 17px;
+  font-weight: 700;
+  margin-top: auto;
+}
+
+.adicionar-produto {
+  background: var(--vermelho);
+  color: var(--branco);
+  border-radius: 10px;
+  padding: 9px;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Botão fixo do carrinho */
+
+.botao-carrinho {
+  position: fixed;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--vermelho);
+  color: var(--branco);
+  padding: 16px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 4px 20px #00000030;
+  z-index: 100;
+}
+
+#quantidadeCarrinho {
+  background: var(--amarelo);
+  color: var(--vermelho);
+  border-radius: 50%;
+  min-width: 26px;
+  padding: 3px 6px;
+}
+
+/* Carrinho */
+
+.carrinho {
+  position: fixed;
+  inset: auto 0 0;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 500px;
+  max-height: 85dvh;
+  overflow-y: auto;
+  border: none;
+  border-radius: 25px 25px 0 0;
+  padding: 24px;
+  background: var(--branco);
+  color: var(--texto);
+}
+
+.carrinho::backdrop {
+  background: #00000080;
+}
+
+.carrinho-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  color: var(--vermelho);
+}
+
+#fecharCarrinho {
+  font-size: 28px;
+  background: transparent;
+  color: var(--vermelho);
+}
+
+.item-carrinho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.controle-quantidade {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.controle-quantidade button {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--amarelo);
+  color: var(--vermelho);
+  font-weight: 700;
+}
+
+.carrinho-resumo {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+
+.botao-whatsapp {
+  width: 100%;
+  padding: 15px;
+  border-radius: 12px;
+  background: #168a45;
+  color: var(--branco);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Rodapé */
+
+.rodape {
+  background: var(--amarelo);
+  color: var(--vermelho);
+  padding: 30px;
+  text-align: center;
+  border-radius: 30px 30px 0 0;
+  font-family: "Lobster", cursive;
+  font-size: 22px;
+}
+
+.item-carrinho-info {
+  flex: 1;
+}
+
+.item-carrinho-info strong {
+  font-size: 14px;
+}
+
+.item-carrinho-info p {
+  color: var(--vermelho);
+  font-size: 13px;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+/* Desktop */
+
+@media (min-width: 768px) {
+  .grade-produtos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .banner {
+    max-width: 1068px;
+    margin: 20px auto 30px;
+    padding: 30px;
+  }
+
+  .categorias {
+    justify-content: center;
+  }
+}
