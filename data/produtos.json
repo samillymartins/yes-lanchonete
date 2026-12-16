@@ -123,25 +123,25 @@
       "categoria": "bebidas",
       "descricao": "Garrafa de 300 ml, sabores do dia.",
       "preco": 5,
-      "imagem": "assets/imagens/produtos/suco-natural.webp",
+      "imagem": "assets/imagens/produtos/suco.jpg",
       "disponivel": true
     },
     {
       "id": 12,
       "nome": "Refrigerante",
       "categoria": "bebidas",
-      "descricao": "Lata de 200 ml.",
+      "descricao": "Lata de 200 ml, consultar sabores",
       "preco": 5,
-      "imagem": "assets/imagens/produtos/refrigerante.webp",
+      "imagem": "assets/imagens/produtos/refrigerantes.webp",
       "disponivel": true
     },
     {
       "id": 13,
       "nome": "Refrigerante",
       "categoria": "bebidas",
-      "descricao": "Lata de 350 ml.",
+      "descricao": "Lata de 350 ml, consultar sabores.",
       "preco": 7,
-      "imagem": "assets/imagens/produtos/refrigerante.webp",
+      "imagem": "assets/imagens/produtos/refrigerantes.webp",
       "disponivel": true
     },
     {
@@ -150,6 +150,39 @@
       "categoria": "salgados",
       "preco": 7,
       "imagem": "assets/imagens/produtos/tapioca-comovo.jpg",
+      "disponivel": true
+    },
+    {
+      "id": 15,
+      "nome": "Suco natural",
+      "categoria": "bebidas",
+      "descricao": "1 litro, consultar sabores.",
+      "preco": 14,
+      "imagem": "assets/imagens/produtos/suco.jpg",
+      "disponivel": true
+    },
+    {
+      "id": 16,
+      "nome": "Tapioca com queijo",
+      "categoria": "salgados",
+      "preco": 7,
+      "imagem": "assets/imagens/produtos/tapioca-comqueijo.webp",
+      "disponivel": true
+    },
+    {
+      "id": 17,
+      "nome": "Cuscuz com coco",
+      "categoria": "doces",
+      "preco": 10,
+      "imagem": "assets/imagens/produtos/cuscuz-comcoco.webp",
+      "disponivel": true
+    },
+    {
+      "id": 18,
+      "nome": "Tapioca com coco",
+      "categoria": "doces",
+      "preco": 0,
+      "imagem": "assets/imagens/produtos/tapioca-comcoco.webp",
       "disponivel": true
     }
   ]
