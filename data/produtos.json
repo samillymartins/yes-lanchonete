@@ -106,7 +106,7 @@
       "descricao": "Fatia de bolo, três mini coxinhas, três mini pastéis, uma empada e dois monteiro lopes.",
       "preco": 15,
       "imagem": "assets/imagens/produtos/kifesta.webp",
-      "disponivel": true
+      "disponivel": false
     },
     {
       "id": 10,
@@ -181,8 +181,32 @@
       "id": 18,
       "nome": "Tapioca com coco",
       "categoria": "doces",
-      "preco": 0,
+      "preco": 8,
       "imagem": "assets/imagens/produtos/tapioca-comcoco.webp",
+      "disponivel": true
+    },
+    {
+      "id": 19,
+      "nome": "Tapioca com manteiga",
+      "categoria": "salgados",
+      "preco": 5,
+      "imagem": "assets/imagens/produtos/tapioca-commanteiga.webp",
+      "disponivel": true
+    },
+    {
+      "id": 20,
+      "nome": "Cuscuz com calabresa e queijo",
+      "categoria": "salgados",
+      "preco": 15,
+      "imagem": "assets/imagens/produtos/cuscuz-calabresa.webp",
+      "disponivel": true
+    },
+    {
+      "id": 21,
+      "nome": "Cuscuz com ovo e queijo",
+      "categoria": "salgados",
+      "preco": 14,
+      "imagem": "assets/imagens/produtos/cuscuz-comovoequeijo.webp",
       "disponivel": true
     }
   ]
