@@ -13,6 +13,10 @@ content:
     format: json
 
     fields:
+      - name: aberto
+        label: Lanchonete aberta
+        type: boolean
+        default: true
       - name: categorias
         label: Categorias
         type: object
@@ -77,3 +81,19 @@ content:
             label: Produto disponível
             type: boolean
             default: true
+          - name: adicionais
+            label: Adicionais
+            type: object
+            list: true
+            fields:
+              - name: nome
+                label: Nome do adicional
+                type: string
+                required: true
+
+              - name: preco
+                label: Valor do adicional (R$)
+                type: number
+                required: true
+                options:
+                  min: 0

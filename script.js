@@ -11,6 +11,13 @@ const totalCarrinho = document.getElementById("totalCarrinho");
 const valorTotal = document.getElementById("valorTotal");
 const enviarPedido = document.getElementById("enviarPedido");
 
+const dialogAdicionais = document.getElementById("dialogAdicionais");
+const listaAdicionais = document.getElementById("listaAdicionais");
+const totalAdicionais = document.getElementById("totalAdicionais");
+
+let produtoPersonalizado = null;
+let enviandoPedido = false;
+
 let categorias = [];
 let produtos = [];
 let categoriaSelecionada = "todos";
@@ -27,6 +34,25 @@ function formatarPreco(valor) {
     });
 }
 
+function atualizarStatus() {
+    const status = document.getElementById("statusLanchonete");
+
+    status.classList.toggle("aberta", lanchoneteAberta);
+    status.classList.toggle("fechada", !lanchoneteAberta);
+
+    status.textContent = lanchoneteAberta
+        ? "Aberto — Aceitando pedidos"
+        : "Fechado — Pedidos indisponíveis";
+}
+
+function calcularPreco(produto, adicionais = []) {
+    return Math.round(produto.preco * 100) +
+        adicionais.reduce(
+            (total, adicional) =>
+                total + Math.round(adicional.preco * 100),
+            0
+        );
+}
 // Carregar catálogo
 
 async function carregarCatalogo() {
@@ -166,7 +192,13 @@ function criarCardProduto(produto) {
     const botao = document.createElement("button");
     botao.className = "adicionar-produto";
     botao.type = "button";
-    botao.textContent = "+ Adicionar";
+    botao.disabled = !lanchoneteAberta;
+
+    botao.textContent = !lanchoneteAberta
+        ? "Indisponível"
+        : produto.adicionais?.length
+            ? "Personalizar"
+            : "+ Adicionar";
     botao.dataset.id = produto.id;
 
     card.append(imagem, nome, descricao, preco, botao);
@@ -188,19 +220,137 @@ elementoProdutos.addEventListener("click", evento => {
     alterarQuantidade(Number(botao.dataset.id), 1);
 });
 
-// Alterar quantidade
+// Selecionar produto
 
-function alterarQuantidade(id, variacao) {
-    const produto = produtos.find(item => item.id === id);
+elementoProdutos.addEventListener("click", evento => {
+    const botao = evento.target.closest(".adicionar-produto");
+
+    if (!botao || !lanchoneteAberta || enviandoPedido) return;
+
+    const produto = produtos.find(
+        item => item.id === Number(botao.dataset.id)
+    );
 
     if (!produto) return;
 
-    const quantidade = (carrinho.get(id) || 0) + variacao;
-
-    if (quantidade <= 0) {
-        carrinho.delete(id);
+    if (produto.adicionais?.length) {
+        abrirAdicionais(produto);
     } else {
-        carrinho.set(id, quantidade);
+        adicionarAoCarrinho(produto);
+    }
+});
+
+// Abrir janela de adicionais
+
+function abrirAdicionais(produto) {
+    produtoPersonalizado = produto;
+
+    document.getElementById("tituloAdicionais").textContent =
+        produto.nome;
+
+    listaAdicionais.replaceChildren();
+
+    produto.adicionais.forEach((adicional, indice) => {
+        const opcao = document.createElement("label");
+        opcao.className = "opcao-adicional";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.value = indice;
+
+        const nome = document.createElement("span");
+        nome.textContent = adicional.nome;
+
+        const preco = document.createElement("span");
+        preco.className = "preco-adicional";
+        preco.textContent = "+ " + formatarPreco(adicional.preco);
+
+        checkbox.addEventListener("change", atualizarTotalAdicionais);
+
+        opcao.append(checkbox, nome, preco);
+        listaAdicionais.appendChild(opcao);
+    });
+
+    atualizarTotalAdicionais();
+    dialogAdicionais.showModal();
+}
+
+// Obter adicionais selecionados
+
+function obterAdicionaisSelecionados() {
+    return Array.from(
+        listaAdicionais.querySelectorAll("input:checked")
+    ).map(input =>
+        produtoPersonalizado.adicionais[Number(input.value)]
+    );
+}
+
+// Atualizar subtotal
+
+function atualizarTotalAdicionais() {
+    const adicionais = obterAdicionaisSelecionados();
+
+    totalAdicionais.textContent = formatarPreco(
+        calcularPreco(produtoPersonalizado, adicionais) / 100
+    );
+}
+
+// Confirmar adicionais
+
+document.getElementById("confirmarAdicionais")
+    .addEventListener("click", () => {
+        if (!produtoPersonalizado || !lanchoneteAberta || enviandoPedido) return;
+
+        adicionarAoCarrinho(
+            produtoPersonalizado,
+            obterAdicionaisSelecionados()
+        );
+
+        dialogAdicionais.close();
+    });
+
+// Fechar janela
+
+document.getElementById("fecharAdicionais")
+    .addEventListener("click", () => {
+        dialogAdicionais.close();
+    });
+
+// Adicionar ao carrinho
+
+function adicionarAoCarrinho(produto, adicionais = []) {
+    if (!lanchoneteAberta || enviandoPedido) return;
+
+    const chave = JSON.stringify([
+        produto.id,
+        adicionais.map(a => [a.nome, a.preco])
+    ]);
+
+    if (carrinho.has(chave)) {
+        carrinho.get(chave).quantidade++;
+    } else {
+        carrinho.set(chave, {
+            produto,
+            adicionais,
+            quantidade: 1
+        });
+    }
+
+    renderizarCarrinho();
+}
+// Alterar quantidade
+
+function alterarQuantidade(chave, variacao) {
+    const item = carrinho.get(chave);
+
+    if (!item || enviandoPedido || (!lanchoneteAberta && variacao > 0)) return;
+
+    item.quantidade += variacao;
+
+    if (item.quantidade <= 0) {
+        carrinho.delete(chave);
+    } else {
+        carrinho.set(chave, item);
     }
 
     renderizarCarrinho();
@@ -214,63 +364,81 @@ function renderizarCarrinho() {
     let quantidadeTotal = 0;
     let totalCentavos = 0;
 
-    carrinho.forEach((quantidade, id) => {
-        const produto = produtos.find(item => item.id === id);
+    carrinho.forEach((item, chave) => {
+        itensCarrinho.replaceChildren();
 
-        if (!produto) return;
+        let quantidade = 0;
+        let totalCentavos = 0;
 
-        const subtotalCentavos =
-            Math.round(produto.preco * 100) * quantidade;
+        carrinho.forEach((item, chave) => {
+            const subtotalCentavos = calcularPreco(
+                item.produto,
+                item.adicionais
+            ) * item.quantidade;
 
-        quantidadeTotal += quantidade;
-        totalCentavos += subtotalCentavos;
+            quantidadeTotal += quantidade;
+            totalCentavos += subtotalCentavos;
 
-        const item = document.createElement("div");
-        item.className = "item-carrinho";
+            const linha = document.createElement("div");
+            item.className = "item-carrinho";
 
-        const informacoes = document.createElement("div");
-        informacoes.className = "item-carrinho-info";
+            const informacoes = document.createElement("div");
+            informacoes.className = "item-carrinho-info";
 
-        const nome = document.createElement("strong");
-        nome.textContent = produto.nome;
+            const nome = document.createElement("strong");
+            nome.textContent = produto.nome;
 
-        const subtotal = document.createElement("p");
-        subtotal.textContent = formatarPreco(subtotalCentavos / 100);
+            informacoes.appendChild(nome);
 
-        informacoes.append(nome, subtotal);
+            if (item.adicionais.length) {
+                const adicionais = document.createElement("p");
 
-        // Controle de quantidade
+                adicionais.textContent = "Adicionais: " +
+                    item.adicionais.map(a => a.nome).join(", ");
 
-        const controle = document.createElement("div");
-        controle.className = "controle-quantidade";
+                informacoes.appendChild(adicionais);
+            }
 
-        const diminuir = document.createElement("button");
-        diminuir.textContent = "−";
-        diminuir.setAttribute("aria-label", "Diminuir quantidade");
-        diminuir.onclick = () => alterarQuantidade(id, -1);
+            const subtotal = document.createElement("p");
+            subtotal.textContent = formatarPreco(subtotalCentavos / 100);
 
-        const contador = document.createElement("span");
-        contador.textContent = quantidade;
+            informacoes.append(subtotal);
 
-        const aumentar = document.createElement("button");
-        aumentar.textContent = "+";
-        aumentar.setAttribute("aria-label", "Aumentar quantidade");
-        aumentar.onclick = () => alterarQuantidade(id, 1);
+            // Controle de quantidade
 
-        controle.append(diminuir, contador, aumentar);
-        item.append(informacoes, controle);
-        itensCarrinho.appendChild(item);
-    });
+            const controle = document.createElement("div");
+            controle.className = "controle-quantidade";
 
-    if (carrinho.size === 0) {
-        itensCarrinho.textContent = "Seu carrinho está vazio.";
-    }
+            const diminuir = document.createElement("button");
+            diminuir.textContent = "−";
+            diminuir.disabled = enviandoPedido;
+            diminuir.setAttribute("aria-label", "Diminuir quantidade");
+            diminuir.onclick = () => alterarQuantidade(chave, -1);
 
-    quantidadeCarrinho.textContent = quantidadeTotal;
-    totalCarrinho.textContent = formatarPreco(totalCentavos / 100);
-    valorTotal.textContent = formatarPreco(totalCentavos / 100);
+            const contador = document.createElement("span");
+            contador.textContent = item.quantidade;
 
-    enviarPedido.disabled = quantidadeTotal === 0;
+            const aumentar = document.createElement("button");
+            aumentar.textContent = "+";
+            aumentar.disabled = !lanchoneteAberta || enviandoPedido;
+            aumentar.setAttribute("aria-label", "Aumentar quantidade");
+            aumentar.onclick = () => alterarQuantidade(chave, 1);
+
+            controle.append(diminuir, contador, aumentar);
+            item.append(informacoes, controle);
+            itensCarrinho.appendChild(linha);
+        });
+
+        if (carrinho.size === 0) {
+            itensCarrinho.textContent = "Seu carrinho está vazio.";
+        }
+
+        quantidadeCarrinho.textContent = quantidadeTotal;
+        totalCarrinho.textContent = formatarPreco(totalCentavos / 100);
+        valorTotal.textContent = formatarPreco(totalCentavos / 100);
+
+        enviarPedido.disabled = quantidadeTotal === 0 || !lanchoneteAberta || enviandoPedido;
+    })
 }
 
 // Abrir carrinho
@@ -294,30 +462,68 @@ renderizarCarrinho();
 
 enviarPedido.addEventListener("click", () => {
 
-    if (carrinho.size === 0) return;
+    if (!carrinho.size || lanchoneteAberta || enviandoPedido) return;
 
-    let mensagem = "Olá! Gostaria de fazer um pedido.\n\n";
-    mensagem += "*MEU PEDIDO*\n\n";
+    enviandoPedido = true;
+    renderizarCarrinho();
 
-    let totalCentavos = 0;
+    try {
+        const resposta = await fetch("data/produtos.json", {
+            cache: "no-store"
+        });
 
-    carrinho.forEach((quantidade, id) => {
-        const produto = produtos.find(item => item.id === id);
+        if (!resposta.ok) throw new Error("Falha na consulta");
 
-        if (!produto) return;
+        const dados = await resposta.json();
 
-        const subtotalCentavos =
-            Math.round(produto.preco * 100) * quantidade;
+        lanchoneteAberta = dados.aberto === true;
 
-        totalCentavos += subtotalCentavos;
+        atualizarStatus();
 
-        mensagem += `${quantidade}x ${produto.nome}`;
-        mensagem += ` - ${formatarPreco(subtotalCentavos / 100)}\n`;
-    });
+        if (!lanchoneteAberta) {
+            renderizarProdutos();
+            alert("A lanchonete está fechada.");
+            return;
+        }
 
-    mensagem += `\n*Total: ${formatarPreco(totalCentavos / 100)}*`;
 
-    const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
+        let mensagem = "Olá! Gostaria de fazer um pedido.\n\n";
+        mensagem += "*MEU PEDIDO*\n\n";
 
-    window.open(url, "_blank", "noopener,noreferrer");
+        let totalCentavos = 0;
+
+        carrinho.forEach(item => {
+            const subtotal = calcularPreco(
+                item.produto,
+                item.adicionais
+            ) * item.quantidade;
+
+
+
+            totalCentavos += subtotal;
+
+            mensagem += `${item.quantidade}x ${item.produto.nome}`;
+            mensagem += ` - ${formatarPreco(subtotalCentavos / 100)}\n`;
+
+            item.adicionais.forEach(adicional => {
+                mensagem += `  + ${adicional.nome}`;
+                mensagem += ` (${formatarPreco(adicional.preco)}/un.)\n`;
+            });
+
+            mensagem += "\n";
+        });
+
+        mensagem += `\n*Total: ${formatarPreco(totalCentavos / 100)}*`;
+
+        const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
+
+        window.location.href = url;
+
+    } catch (erro) {
+        console.error(erro);
+        alert("Não foi possível verificar o funcionamento. Tente novamente.");
+    } finally {
+        enviandoPedido = false;
+        renderizarCarrinho();
+    }
 });

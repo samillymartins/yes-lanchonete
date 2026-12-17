@@ -323,6 +323,80 @@ button:disabled {
   font-weight: 600;
 }
 
+/* Funcionamento */
+
+.status-lanchonete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status-lanchonete::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-lanchonete.aberta {
+  background: #dcfce7;
+  color: #168a45;
+}
+
+.status-lanchonete.fechada {
+  background: #fee2e2;
+  color: #990000;
+}
+
+/* Janela de adicionais */
+
+#fecharAdicionais {
+  font-size: 28px;
+  background: transparent;
+  color: var(--vermelho);
+}
+
+#listaAdicionais {
+  margin-top: 15px;
+}
+
+.opcao-adicional {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid #eeeeee;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.opcao-adicional input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--vermelho);
+}
+
+.preco-adicional {
+  margin-left: auto;
+  color: var(--vermelho);
+  font-weight: 600;
+}
+
+.confirmar-adicionais {
+  width: 100%;
+  background: var(--vermelho);
+  color: var(--branco);
+  padding: 15px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
 /* Desktop */
 
 @media (min-width: 768px) {
