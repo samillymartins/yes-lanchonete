@@ -188,7 +188,7 @@
       "categoria": "salgados",
       "preco": 7,
       "imagem": "assets/imagens/produtos/tapioca-comqueijo.webp",
-      "disponivel": true,
+      "disponivel": false,
       "adicionais": [
         {
           "nome": "Queijo",
@@ -214,7 +214,7 @@
       "categoria": "doces",
       "preco": 8,
       "imagem": "assets/imagens/produtos/tapioca-comcoco.webp",
-      "disponivel": true,
+      "disponivel": false,
       "adicionais": [
         {
           "nome": "Queijo",
@@ -232,7 +232,7 @@
       "categoria": "salgados",
       "preco": 5,
       "imagem": "assets/imagens/produtos/tapioca-commanteiga.webp",
-      "disponivel": true
+      "disponivel": false
     },
     {
       "id": 20,
