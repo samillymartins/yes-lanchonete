@@ -1,4 +1,4 @@
-
+let lanchoneteAberta = false;
 const elementoCategorias = document.getElementById("categorias");
 const elementoProdutos = document.getElementById("produtos");
 
@@ -66,6 +66,8 @@ async function carregarCatalogo() {
         }
 
         const dados = await resposta.json();
+        lanchoneteAberta = dados.aberto === true;
+        atualizarStatus();
 
         categorias = dados.categorias;
         produtos = dados.produtos.filter(
@@ -74,6 +76,7 @@ async function carregarCatalogo() {
 
         renderizarCategorias();
         renderizarProdutos();
+        renderizarCarrinho();
 
     } catch (erro) {
         console.error(erro);
@@ -209,16 +212,6 @@ function criarCardProduto(produto) {
 // Inicialização
 
 carregarCatalogo();
-
-// Adicionar produto
-
-elementoProdutos.addEventListener("click", evento => {
-    const botao = evento.target.closest(".adicionar-produto");
-
-    if (!botao) return;
-
-    alterarQuantidade(Number(botao.dataset.id), 1);
-});
 
 // Selecionar produto
 
@@ -376,7 +369,7 @@ function renderizarCarrinho() {
                 item.adicionais
             ) * item.quantidade;
 
-            quantidadeTotal += quantidade;
+            quantidadeTotal += item.quantidade;
             totalCentavos += subtotalCentavos;
 
             const linha = document.createElement("div");
@@ -386,7 +379,7 @@ function renderizarCarrinho() {
             informacoes.className = "item-carrinho-info";
 
             const nome = document.createElement("strong");
-            nome.textContent = produto.nome;
+            nome.textContent = item.produto.nome;
 
             informacoes.appendChild(nome);
 
@@ -402,7 +395,7 @@ function renderizarCarrinho() {
             const subtotal = document.createElement("p");
             subtotal.textContent = formatarPreco(subtotalCentavos / 100);
 
-            informacoes.append(subtotal);
+            informacoes.appendChild(subtotal);
 
             // Controle de quantidade
 
@@ -425,7 +418,7 @@ function renderizarCarrinho() {
             aumentar.onclick = () => alterarQuantidade(chave, 1);
 
             controle.append(diminuir, contador, aumentar);
-            item.append(informacoes, controle);
+            linha.append(informacoes, controle);
             itensCarrinho.appendChild(linha);
         });
 
@@ -460,9 +453,9 @@ renderizarCarrinho();
 
 // Enviar pedido
 
-enviarPedido.addEventListener("click", () => {
+enviarPedido.addEventListener("click", async () => {
 
-    if (!carrinho.size || lanchoneteAberta || enviandoPedido) return;
+    if (!carrinho.size || !lanchoneteAberta || enviandoPedido) return;
 
     enviandoPedido = true;
     renderizarCarrinho();
@@ -493,14 +486,14 @@ enviarPedido.addEventListener("click", () => {
         let totalCentavos = 0;
 
         carrinho.forEach(item => {
-            const subtotal = calcularPreco(
+            const subtotalCentavos = calcularPreco(
                 item.produto,
                 item.adicionais
             ) * item.quantidade;
 
 
 
-            totalCentavos += subtotal;
+            totalCentavos += subtotalCentavos;
 
             mensagem += `${item.quantidade}x ${item.produto.nome}`;
             mensagem += ` - ${formatarPreco(subtotalCentavos / 100)}\n`;
