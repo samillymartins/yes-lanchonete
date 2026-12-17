@@ -35,7 +35,7 @@
       "descricao": "Massa de macaxeira; leite; sem trigo",
       "preco": 12,
       "imagem": "assets/imagens/produtos/coxinha-caranguejo.webp",
-      "disponivel": true
+      "disponivel": false
     },
     {
       "id": 2,
