@@ -1,274 +1,274 @@
 {
-    "aberto": true,
-    "categorias": [
+  "aberto": false,
+  "categorias": [
+    {
+      "id": "doces",
+      "nome": "Doces",
+      "icone": "🍰"
+    },
+    {
+      "id": "salgados",
+      "nome": "Salgados",
+      "icone": "🥟"
+    },
+    {
+      "id": "porcoes",
+      "nome": "Porções",
+      "icone": "🍟"
+    },
+    {
+      "id": "bebidas",
+      "nome": "Bebidas",
+      "icone": "🥤"
+    },
+    {
+      "id": "natural",
+      "nome": "Natural",
+      "icone": "🍹"
+    }
+  ],
+  "produtos": [
+    {
+      "id": 1,
+      "nome": "Coxinha de caranguejo",
+      "categoria": "salgados",
+      "descricao": "Massa de macaxeira; leite; sem trigo",
+      "preco": 12,
+      "imagem": "assets/imagens/produtos/coxinha-caranguejo.webp",
+      "disponivel": true
+    },
+    {
+      "id": 2,
+      "nome": "Bedida cremosa",
+      "categoria": "bebidas",
+      "descricao": "Leite em pó; leite condensando; creme de leite; leite líquido e fruta.",
+      "preco": 15,
+      "imagem": "assets/imagens/produtos/bedida-lactea.webp",
+      "disponivel": true
+    },
+    {
+      "id": 3,
+      "nome": "Coxinha de trigo",
+      "categoria": "salgados",
+      "descricao": "Massa de trigo; leite; consultar sabores disponíveis.",
+      "preco": 5,
+      "imagem": "assets/imagens/produtos/coxinha-de-trigo.webp",
+      "disponivel": true
+    },
+    {
+      "id": 4,
+      "nome": "Porção de mini coxinhas",
+      "categoria": "porcoes",
+      "descricao": "25 mini coxinhas",
+      "preco": 18,
+      "imagem": "assets/imagens/produtos/porcao-minicoxinha.webp",
+      "disponivel": true
+    },
+    {
+      "id": 5,
+      "nome": "Copo da Felicidade",
+      "categoria": "doces",
+      "descricao": "Bridadeiro branco; Brigadeiro; Uva; Biscoito ou Barra de chocolate.",
+      "preco": 18,
+      "imagem": "assets/imagens/produtos/copo-da-felicidade.webp",
+      "disponivel": true
+    },
+    {
+      "id": 6,
+      "nome": "Sanduíche Natural",
+      "categoria": "natural",
+      "descricao": "Pão integral; creme de frango; alface",
+      "preco": 12,
+      "imagem": "assets/imagens/produtos/sanduiche-natural.webp",
+      "disponivel": true
+    },
+    {
+      "id": 7,
+      "nome": "Porção de mini pastéis",
+      "categoria": "porcoes",
+      "descricao": "12 mini pastéis",
+      "preco": 15,
+      "imagem": "assets/imagens/produtos/porcao-minipastel.webp",
+      "disponivel": true
+    },
+    {
+      "id": 8,
+      "nome": "Cuscuz com carne charqueada",
+      "categoria": "salgados",
+      "descricao": "Carne charquead, queijo e cuscuz",
+      "preco": 18,
+      "imagem": "assets/imagens/produtos/cuscuz-carnecharqueada.webp",
+      "disponivel": true,
+      "adicionais": [
         {
-            "id": "doces",
-            "nome": "Doces",
-            "icone": "🍰"
+          "nome": "Queijo",
+          "preco": 2
         },
         {
-            "id": "salgados",
-            "nome": "Salgados",
-            "icone": "🥟"
-        },
-        {
-            "id": "porcoes",
-            "nome": "Porções",
-            "icone": "🍟"
-        },
-        {
-            "id": "bebidas",
-            "nome": "Bebidas",
-            "icone": "🥤"
-        },
-        {
-            "id": "natural",
-            "nome": "Natural",
-            "icone": "🍹"
+          "nome": "Ovo",
+          "preco": 2
         }
-    ],
-    "produtos": [
+      ]
+    },
+    {
+      "id": 9,
+      "nome": "Kit Festa",
+      "categoria": "porcoes",
+      "descricao": "Fatia de bolo, três mini coxinhas, três mini pastéis, uma empada e dois monteiro lopes.",
+      "preco": 15,
+      "imagem": "assets/imagens/produtos/kifesta.webp",
+      "disponivel": false
+    },
+    {
+      "id": 10,
+      "nome": "Pudim no pote",
+      "categoria": "doces",
+      "descricao": "Pudim de leite no pote",
+      "preco": 7,
+      "imagem": "assets/imagens/produtos/pudim-nopote.webp",
+      "disponivel": true
+    },
+    {
+      "id": 11,
+      "nome": "Suco natural",
+      "categoria": "bebidas",
+      "descricao": "Garrafa de 300 ml, sabores do dia.",
+      "preco": 5,
+      "imagem": "assets/imagens/produtos/suco.jpg",
+      "disponivel": true
+    },
+    {
+      "id": 12,
+      "nome": "Refrigerante",
+      "categoria": "bebidas",
+      "descricao": "Lata de 200 ml, consultar sabores",
+      "preco": 5,
+      "imagem": "assets/imagens/produtos/refrigerantes.webp",
+      "disponivel": true
+    },
+    {
+      "id": 13,
+      "nome": "Refrigerante",
+      "categoria": "bebidas",
+      "descricao": "Lata de 350 ml, consultar sabores.",
+      "preco": 7,
+      "imagem": "assets/imagens/produtos/refrigerantes.webp",
+      "disponivel": true
+    },
+    {
+      "id": 14,
+      "nome": "Tapioca com ovo",
+      "categoria": "salgados",
+      "preco": 7,
+      "imagem": "assets/imagens/produtos/tapioca-comovo.jpg",
+      "disponivel": true,
+      "adicionais": [
         {
-            "id": 1,
-            "nome": "Coxinha de caranguejo",
-            "categoria": "salgados",
-            "descricao": "Massa de macaxeira; leite; sem trigo",
-            "preco": 12,
-            "imagem": "assets/imagens/produtos/coxinha-caranguejo.webp",
-            "disponivel": true
+          "nome": "Queijo",
+          "preco": 2
         },
         {
-            "id": 2,
-            "nome": "Bedida cremosa",
-            "categoria": "bebidas",
-            "descricao": "Leite em pó; leite condensando; creme de leite; leite líquido e fruta.",
-            "preco": 15,
-            "imagem": "assets/imagens/produtos/bedida-lactea.webp",
-            "disponivel": true
-        },
-        {
-            "id": 3,
-            "nome": "Coxinha de trigo",
-            "categoria": "salgados",
-            "descricao": "Massa de trigo; leite; consultar sabores disponíveis.",
-            "preco": 5,
-            "imagem": "assets/imagens/produtos/coxinha-de-trigo.webp",
-            "disponivel": true
-        },
-        {
-            "id": 4,
-            "nome": "Porção de mini coxinhas",
-            "categoria": "porcoes",
-            "descricao": "25 mini coxinhas",
-            "preco": 18,
-            "imagem": "assets/imagens/produtos/porcao-minicoxinha.webp",
-            "disponivel": true
-        },
-        {
-            "id": 5,
-            "nome": "Copo da Felicidade",
-            "categoria": "doces",
-            "descricao": "Bridadeiro branco; Brigadeiro; Uva; Biscoito ou Barra de chocolate.",
-            "preco": 18,
-            "imagem": "assets/imagens/produtos/copo-da-felicidade.webp",
-            "disponivel": true
-        },
-        {
-            "id": 6,
-            "nome": "Sanduíche Natural",
-            "categoria": "natural",
-            "descricao": "Pão integral; creme de frango; alface",
-            "preco": 12,
-            "imagem": "assets/imagens/produtos/sanduiche-natural.webp",
-            "disponivel": true
-        },
-        {
-            "id": 7,
-            "nome": "Porção de mini pastéis",
-            "categoria": "porcoes",
-            "descricao": "12 mini pastéis",
-            "preco": 15,
-            "imagem": "assets/imagens/produtos/porcao-minipastel.webp",
-            "disponivel": true
-        },
-        {
-            "id": 8,
-            "nome": "Cuscuz com carne charqueada",
-            "categoria": "salgados",
-            "descricao": "Carne charquead, queijo e cuscuz",
-            "preco": 18,
-            "imagem": "assets/imagens/produtos/cuscuz-carnecharqueada.webp",
-            "disponivel": true,
-            "adicionais": [
-                {
-                    "nome": "Queijo",
-                    "preco": 2.00
-                },
-                {
-                    "nome": "Ovo",
-                    "preco": 2.00
-                }
-            ]
-        },
-        {
-            "id": 9,
-            "nome": "Kit Festa",
-            "categoria": "porcoes",
-            "descricao": "Fatia de bolo, três mini coxinhas, três mini pastéis, uma empada e dois monteiro lopes.",
-            "preco": 15,
-            "imagem": "assets/imagens/produtos/kifesta.webp",
-            "disponivel": false
-        },
-        {
-            "id": 10,
-            "nome": "Pudim no pote",
-            "categoria": "doces",
-            "descricao": "Pudim de leite no pote",
-            "preco": 7,
-            "imagem": "assets/imagens/produtos/pudim-nopote.webp",
-            "disponivel": true
-        },
-        {
-            "id": 11,
-            "nome": "Suco natural",
-            "categoria": "bebidas",
-            "descricao": "Garrafa de 300 ml, sabores do dia.",
-            "preco": 5,
-            "imagem": "assets/imagens/produtos/suco.jpg",
-            "disponivel": true
-        },
-        {
-            "id": 12,
-            "nome": "Refrigerante",
-            "categoria": "bebidas",
-            "descricao": "Lata de 200 ml, consultar sabores",
-            "preco": 5,
-            "imagem": "assets/imagens/produtos/refrigerantes.webp",
-            "disponivel": true
-        },
-        {
-            "id": 13,
-            "nome": "Refrigerante",
-            "categoria": "bebidas",
-            "descricao": "Lata de 350 ml, consultar sabores.",
-            "preco": 7,
-            "imagem": "assets/imagens/produtos/refrigerantes.webp",
-            "disponivel": true
-        },
-        {
-            "id": 14,
-            "nome": "Tapioca com ovo",
-            "categoria": "salgados",
-            "preco": 7,
-            "imagem": "assets/imagens/produtos/tapioca-comovo.jpg",
-            "disponivel": true,
-            "adicionais": [
-                {
-                    "nome": "Queijo",
-                    "preco": 2.00
-                },
-                {
-                    "nome": "Ovo",
-                    "preco": 2.00
-                }
-            ]
-        },
-        {
-            "id": 15,
-            "nome": "Suco natural",
-            "categoria": "bebidas",
-            "descricao": "1 litro, consultar sabores.",
-            "preco": 14,
-            "imagem": "assets/imagens/produtos/suco.jpg",
-            "disponivel": true
-        },
-        {
-            "id": 16,
-            "nome": "Tapioca com queijo",
-            "categoria": "salgados",
-            "preco": 7,
-            "imagem": "assets/imagens/produtos/tapioca-comqueijo.webp",
-            "disponivel": true,
-            "adicionais": [
-                {
-                    "nome": "Queijo",
-                    "preco": 2.00
-                },
-                {
-                    "nome": "Ovo",
-                    "preco": 2.00
-                }
-            ]
-        },
-        {
-            "id": 17,
-            "nome": "Cuscuz com coco",
-            "categoria": "doces",
-            "preco": 10,
-            "imagem": "assets/imagens/produtos/cuscuz-comcoco.webp",
-            "disponivel": true
-        },
-        {
-            "id": 18,
-            "nome": "Tapioca com coco",
-            "categoria": "doces",
-            "preco": 8,
-            "imagem": "assets/imagens/produtos/tapioca-comcoco.webp",
-            "disponivel": true,
-            "adicionais": [
-                {
-                    "nome": "Queijo",
-                    "preco": 2.00
-                },
-                {
-                    "nome": "Ovo",
-                    "preco": 2.00
-                }
-            ]
-        },
-        {
-            "id": 19,
-            "nome": "Tapioca com manteiga",
-            "categoria": "salgados",
-            "preco": 5,
-            "imagem": "assets/imagens/produtos/tapioca-commanteiga.webp",
-            "disponivel": true
-        },
-        {
-            "id": 20,
-            "nome": "Cuscuz com calabresa e queijo",
-            "categoria": "salgados",
-            "preco": 15,
-            "imagem": "assets/imagens/produtos/cuscuz-calabresa.webp",
-            "disponivel": true,
-            "adicionais": [
-                {
-                    "nome": "Queijo",
-                    "preco": 2.00
-                },
-                {
-                    "nome": "Ovo",
-                    "preco": 2.00
-                }
-            ]
-        },
-        {
-            "id": 21,
-            "nome": "Cuscuz com ovo e queijo",
-            "categoria": "salgados",
-            "preco": 14,
-            "imagem": "assets/imagens/produtos/cuscuz-comovoequeijo.webp",
-            "disponivel": true,
-            "adicionais": [
-                {
-                    "nome": "Queijo",
-                    "preco": 2.00
-                },
-                {
-                    "nome": "Ovo",
-                    "preco": 2.00
-                }
-            ]
+          "nome": "Ovo",
+          "preco": 2
         }
-    ]
+      ]
+    },
+    {
+      "id": 15,
+      "nome": "Suco natural",
+      "categoria": "bebidas",
+      "descricao": "1 litro, consultar sabores.",
+      "preco": 14,
+      "imagem": "assets/imagens/produtos/suco.jpg",
+      "disponivel": true
+    },
+    {
+      "id": 16,
+      "nome": "Tapioca com queijo",
+      "categoria": "salgados",
+      "preco": 7,
+      "imagem": "assets/imagens/produtos/tapioca-comqueijo.webp",
+      "disponivel": true,
+      "adicionais": [
+        {
+          "nome": "Queijo",
+          "preco": 2
+        },
+        {
+          "nome": "Ovo",
+          "preco": 2
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "nome": "Cuscuz com coco",
+      "categoria": "doces",
+      "preco": 10,
+      "imagem": "assets/imagens/produtos/cuscuz-comcoco.webp",
+      "disponivel": true
+    },
+    {
+      "id": 18,
+      "nome": "Tapioca com coco",
+      "categoria": "doces",
+      "preco": 8,
+      "imagem": "assets/imagens/produtos/tapioca-comcoco.webp",
+      "disponivel": true,
+      "adicionais": [
+        {
+          "nome": "Queijo",
+          "preco": 2
+        },
+        {
+          "nome": "Ovo",
+          "preco": 2
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "nome": "Tapioca com manteiga",
+      "categoria": "salgados",
+      "preco": 5,
+      "imagem": "assets/imagens/produtos/tapioca-commanteiga.webp",
+      "disponivel": true
+    },
+    {
+      "id": 20,
+      "nome": "Cuscuz com calabresa e queijo",
+      "categoria": "salgados",
+      "preco": 15,
+      "imagem": "assets/imagens/produtos/cuscuz-calabresa.webp",
+      "disponivel": true,
+      "adicionais": [
+        {
+          "nome": "Queijo",
+          "preco": 2
+        },
+        {
+          "nome": "Ovo",
+          "preco": 2
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "nome": "Cuscuz com ovo e queijo",
+      "categoria": "salgados",
+      "preco": 14,
+      "imagem": "assets/imagens/produtos/cuscuz-comovoequeijo.webp",
+      "disponivel": true,
+      "adicionais": [
+        {
+          "nome": "Queijo",
+          "preco": 2
+        },
+        {
+          "nome": "Ovo",
+          "preco": 2
+        }
+      ]
+    }
+  ]
 }
