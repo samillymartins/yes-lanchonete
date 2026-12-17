@@ -273,7 +273,7 @@
     {
       "id": 22,
       "nome": "Porção de canudinho",
-      "categoria": "salgados",
+      "categoria": "porcoes",
       "descricao": "25 canudinhos",
       "preco": 18,
       "imagem": "assets/imagens/produtos/whatsapp-image-2026-12-17-at-15-46-18.jpeg",
@@ -295,6 +295,15 @@
       "descricao": "Consultar sabores",
       "preco": 12,
       "imagem": "assets/imagens/produtos/whatsapp-image-2026-12-17-at-15-46-17.jpeg",
+      "disponivel": true
+    },
+    {
+      "id": 24,
+      "nome": "Hamburguer natural",
+      "categoria": "natural",
+      "descricao": "Pão de aveia, carne artesanal, salada, queijo e requeijão.",
+      "preco": 15,
+      "imagem": "assets/imagens/produtos/whatsapp-image-2026-12-17-at-15-46-16-1.jpeg",
       "disponivel": true
     }
   ]
