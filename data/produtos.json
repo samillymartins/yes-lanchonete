@@ -126,7 +126,7 @@
       "descricao": "Pudim de leite no pote",
       "preco": 7,
       "imagem": "assets/imagens/produtos/pudim-nopote.webp",
-      "disponivel": true
+      "disponivel": false
     },
     {
       "id": 11,
@@ -284,9 +284,9 @@
       "nome": "Abacatada",
       "categoria": "bebidas",
       "descricao": "300ml",
-      "preco": 10,
+      "preco": 12,
       "imagem": "assets/imagens/produtos/whatsapp-image-2026-12-17-at-15-46-18-1.jpeg",
-      "disponivel": true
+      "disponivel": false
     },
     {
       "id": 23,
@@ -304,6 +304,31 @@
       "descricao": "Pão de aveia, carne artesanal, salada, queijo e requeijão.",
       "preco": 15,
       "imagem": "assets/imagens/produtos/whatsapp-image-2026-12-17-at-15-46-16-1.jpeg",
+      "disponivel": true
+    },
+    {
+      "id": 25,
+      "nome": "Pastelão",
+      "categoria": "salgados",
+      "descricao": "Consultar sabores disponíveis",
+      "preco": 14,
+      "imagem": "assets/imagens/produtos/whatsapp-image-2026-12-20-at-15-35-03.jpeg",
+      "disponivel": true
+    },
+    {
+      "id": 26,
+      "nome": "Bolo formigueiro",
+      "categoria": "doces",
+      "preco": 18,
+      "imagem": "assets/imagens/produtos/whatsapp-image-2026-12-20-at-15-35-00.jpeg",
+      "disponivel": true
+    },
+    {
+      "id": 27,
+      "nome": "Café",
+      "categoria": "bebidas",
+      "preco": 5,
+      "imagem": "assets/imagens/produtos/cafe.webp",
       "disponivel": true
     }
   ]
