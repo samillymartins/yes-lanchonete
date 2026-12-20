@@ -89,7 +89,7 @@
       "descricao": "12 mini pastéis",
       "preco": 15,
       "imagem": "assets/imagens/produtos/porcao-minipastel.webp",
-      "disponivel": true
+      "disponivel": false
     },
     {
       "id": 8,
@@ -329,6 +329,15 @@
       "categoria": "bebidas",
       "preco": 5,
       "imagem": "assets/imagens/produtos/cafe.webp",
+      "disponivel": true
+    },
+    {
+      "id": 28,
+      "nome": "Pastel Médio",
+      "categoria": "salgados",
+      "descricao": "Consultar sabores",
+      "preco": 8,
+      "imagem": "assets/imagens/produtos/pastel-medio.webp",
       "disponivel": true
     }
   ]
