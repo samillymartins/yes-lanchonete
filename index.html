@@ -10,6 +10,9 @@
     <link rel="icon" href="assets/imagens/logo.png">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 
 <body>
@@ -54,6 +57,36 @@
         </div>
 
         <div id="itensCarrinho"></div>
+        <fieldset id="tipoEntrega" class="tipo-entrega">
+
+            <legend>Para entregar?</legend>
+
+            <div class="opcoes-entrega">
+
+                <label>
+                    <input type="radio" name="entrega" value="nao" checked>
+                    Não
+                </label>
+
+                <label>
+                    <input type="radio" name="entrega" value="sim" id="entregaSim">
+                    Sim
+                </label>
+
+            </div>
+
+            <div id="localizacaoEntrega" hidden>
+
+                <button type="button" id="obterLocalizacao">
+                    📍 Compartilhar minha localização
+                </button>
+
+                <p id="statusLocalizacao" role="status"></p>
+                <div id="mapaLocalizacao" hidden></div>
+
+            </div>
+
+        </fieldset>
 
         <div class="carrinho-resumo">
             <span>Total do pedido</span>

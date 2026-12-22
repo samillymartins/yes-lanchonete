@@ -397,6 +397,62 @@ button:disabled {
   font-weight: 600;
 }
 
+.tipo-entrega {
+  border: 1px solid #eeeeee;
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 20px;
+}
+
+.tipo-entrega legend {
+  color: var(--vermelho);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.opcoes-entrega {
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+}
+
+.opcoes-entrega input {
+  accent-color: var(--vermelho);
+}
+
+#obterLocalizacao {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  border: 1px solid var(--vermelho);
+  border-radius: 10px;
+  background: var(--branco);
+  color: var(--vermelho);
+  font-weight: 600;
+}
+
+#statusLocalizacao {
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+#localizacaoEntrega[hidden] {
+  display: none;
+}
+
+#mapaLocalizacao {
+  width: 100%;
+  height: 220px;
+  margin-top: 12px;
+  border-radius: 12px;
+  overflow: hidden;
+  z-index: 0;
+}
+
+#mapaLocalizacao[hidden] {
+  display: none;
+}
+
 /* Desktop */
 
 @media (min-width: 768px) {

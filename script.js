@@ -451,11 +451,218 @@ document.getElementById("fecharCarrinho")
 
 renderizarCarrinho();
 
+
+// Localização para entrega
+
+const entregaSim = document.getElementById("entregaSim");
+const localizacaoEntrega = document.getElementById("localizacaoEntrega");
+const obterLocalizacao = document.getElementById("obterLocalizacao");
+const statusLocalizacao = document.getElementById("statusLocalizacao");
+
+let localizacaoPedido = null;
+let requisicaoLocalizacao = 0;
+const elementoMapa = document.getElementById("mapaLocalizacao");
+
+let mapaLocalizacao = null;
+let marcadorLocalizacao = null;
+
+
+function exibirMapaLocalizacao(latitude, longitude) {
+
+    if (typeof L === "undefined") return;
+
+    elementoMapa.hidden = false;
+
+    if (!mapaLocalizacao) {
+
+        mapaLocalizacao = L.map("mapaLocalizacao", {
+            scrollWheelZoom: false
+        }).setView([latitude, longitude], 19);
+
+        L.tileLayer(
+            "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+            {
+                maxZoom: 19,
+                attribution:
+                    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            }
+        ).addTo(mapaLocalizacao);
+
+        marcadorLocalizacao = L.marker(
+            [latitude, longitude],
+            { draggable: true }
+        ).addTo(mapaLocalizacao);
+
+        // Atualizar a localização ao mover o marcador
+
+        marcadorLocalizacao.on("dragend", () => {
+
+            const posicao = marcadorLocalizacao.getLatLng();
+
+            localizacaoPedido =
+                `https://www.google.com/maps/search/?api=1&query=${posicao.lat},${posicao.lng}`;
+
+            statusLocalizacao.textContent =
+                "✓ Localização ajustada.";
+        });
+
+    } else {
+
+        mapaLocalizacao.setView([latitude, longitude], 19);
+
+        marcadorLocalizacao.setLatLng([latitude, longitude]);
+    }
+
+    requestAnimationFrame(() => {
+        mapaLocalizacao.invalidateSize();
+    });
+
+    statusLocalizacao.textContent =
+        "Confirme a localização ou arraste o marcador para ajustá-la.";
+}
+
+
+// Exibir ou ocultar a opção de localização
+
+document.getElementById("tipoEntrega")
+    .addEventListener("change", () => {
+
+        localizacaoEntrega.hidden = !entregaSim.checked;
+
+        if (!entregaSim.checked) {
+            elementoMapa.hidden = true;
+            requisicaoLocalizacao++;
+            localizacaoPedido = null;
+            statusLocalizacao.textContent = "";
+            obterLocalizacao.disabled = false;
+            obterLocalizacao.textContent = "📍 Compartilhar minha localização";
+        }
+    });
+
+// Capturar localização
+
+function capturarLocalizacaoPrecisa(sucesso, falha, opcoes) {
+
+    let melhorPosicao = null;
+    let finalizado = false;
+    let idMonitoramento = null;
+
+    function finalizar(erro) {
+        if (finalizado) return;
+
+        finalizado = true;
+
+        navigator.geolocation.clearWatch(idMonitoramento);
+        clearTimeout(temporizador);
+
+        if (melhorPosicao) {
+            sucesso(melhorPosicao);
+        } else {
+            falha(erro);
+        }
+    }
+
+    const temporizador = setTimeout(() => {
+        finalizar();
+    }, 20000);
+
+    idMonitoramento = navigator.geolocation.watchPosition(
+
+        posicao => {
+
+            if (
+                !melhorPosicao ||
+                posicao.coords.accuracy < melhorPosicao.coords.accuracy
+            ) {
+                melhorPosicao = posicao;
+            }
+
+            if (posicao.coords.accuracy <= 15) {
+                finalizar();
+            }
+        },
+
+        erro => {
+            if (erro.code === 1) {
+                finalizar(erro);
+            }
+        },
+
+        opcoes
+    );
+}
+
+obterLocalizacao.addEventListener("click", () => {
+
+    if (!navigator.geolocation) {
+        statusLocalizacao.textContent =
+            "Geolocalização não disponível neste dispositivo.";
+        return;
+    }
+
+    const requisicao = ++requisicaoLocalizacao;
+
+    localizacaoPedido = null;
+    obterLocalizacao.disabled = true;
+    statusLocalizacao.textContent = "Obtendo localização...";
+
+    capturarLocalizacaoPrecisa(
+
+        posicao => {
+            if (requisicao !== requisicaoLocalizacao) return;
+
+            const latitude = posicao.coords.latitude;
+            const longitude = posicao.coords.longitude;
+
+            localizacaoPedido =
+                `https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`;
+
+            statusLocalizacao.textContent =
+                "✓ Localização adicionada ao pedido.";
+            exibirMapaLocalizacao(latitude, longitude);
+            const precisao = Math.round(posicao.coords.accuracy);
+
+            statusLocalizacao.textContent =
+                `Precisão estimada: ${precisao} metros. Confira o marcador.`;
+
+            statusLocalizacao.style.color = "#168A45";
+
+            obterLocalizacao.disabled = false;
+            obterLocalizacao.textContent = "📍 Atualizar localização";
+        },
+
+        erro => {
+            if (requisicao !== requisicaoLocalizacao) return;
+
+            statusLocalizacao.textContent =
+                "Não foi possível obter a localização. Verifique as permissões e tente novamente.";
+
+            statusLocalizacao.style.color = "#990000";
+
+            obterLocalizacao.disabled = false;
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 0
+        }
+    );
+});
+
 // Enviar pedido
 
 enviarPedido.addEventListener("click", async () => {
 
     if (!carrinho.size || !lanchoneteAberta || enviandoPedido) return;
+
+    const paraEntregar = entregaSim.checked;
+    const localizacaoSelecionada = localizacaoPedido;
+
+    if (paraEntregar && !localizacaoSelecionada) {
+        alert("Compartilhe sua localização antes de enviar o pedido.");
+        return;
+    }
 
     enviandoPedido = true;
     renderizarCarrinho();
@@ -507,6 +714,11 @@ enviarPedido.addEventListener("click", async () => {
         });
 
         mensagem += `\n*Total: ${formatarPreco(totalCentavos / 100)}*`;
+        mensagem += `\n\n*Para entregar:* ${paraEntregar ? "Sim" : "Não"}`;
+
+        if (paraEntregar) {
+            mensagem += `\n\n *Localização para entrega:*\n${localizacaoSelecionada}`;
+        }
 
         const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
 
