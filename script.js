@@ -593,6 +593,11 @@ function capturarLocalizacaoPrecisa(sucesso, falha, opcoes) {
 }
 
 obterLocalizacao.addEventListener("click", () => {
+    const autorizou = window.confirm(
+        "Você autoriza compartilhar sua localização para a entrega do pedido?"
+    );
+
+    if (!autorizou) return;
 
     if (!navigator.geolocation) {
         statusLocalizacao.textContent =
